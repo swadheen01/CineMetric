@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Design tokens: the single source of truth for colour, type, space and motion.
+   Mood: a theatre with the house lights down. Near-black with a warm tint,
+   and one marquee-amber accent. Source colours appear only in data breakdowns.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-var-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ── Surfaces ── */
+  --bg:            #0d0c0f;
+  --bg-elev-1:     #141318;
+  --bg-elev-2:     #1b1a20;
+  --bg-elev-3:     #24222a;
+  --line:          rgb(255 255 255 / 0.07);
+  --line-strong:   rgb(255 255 255 / 0.13);
+
+  /* ── Text ── */
+  --text:          #f3efe8;
+  --text-muted:    #a9a3ae;   /* 7.6:1 on --bg */
+  --text-faint:    #8a8490;   /* 5.0:1 on --bg (AA for body text) */
+
+  /* ── Accent: marquee amber ── */
+  --accent:        #f5b544;
+  --accent-strong: #ffc65e;
+  --accent-ink:    #1d1406;   /* text on top of the accent */
+  --accent-soft:   rgb(245 181 68 / 0.12);
+  --accent-glow:   rgb(245 181 68 / 0.35);
+
+  /* ── Score tiers ── */
+  --tier-elite:    #ffc65e;
+  --tier-great:    #f5b544;
+  --tier-good:     #d9d2c5;
+  --tier-low:      #9c8f8f;
+  --tier-none:     #5f5a63;
+
+  /* ── Sources (muted brand-adjacent hues, used only in breakdowns) ── */
+  --src-imdb:      #e2b93b;
+  --src-rt:        #e2553b;
+  --src-mc:        #5fbf6e;
+
+  /* ── Divergence ── */
+  --audience:      #7cb8ff;
+  --critics:       #c792ea;
+
+  --danger:        #ff7a6b;
+
+  /* ── Typography ── */
+  --font-ui:       "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display:  "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  /* Modular scale, 1.25 ratio */
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md:   1.0625rem;
+  --fs-lg:   1.3125rem;
+  --fs-xl:   1.625rem;
+  --fs-2xl:  clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  --fs-3xl:  clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+
+  --lh-tight: 1.15;
+  --lh-snug:  1.35;
+  --lh-body:  1.6;
+
+  /* ── Spacing (4px base) ── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+
+  /* ── Shape ── */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* ── Elevation ── */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.25);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
+  --shadow-3: 0 24px 64px rgb(0 0 0 / 0.6), 0 8px 20px rgb(0 0 0 / 0.35);
+
+  /* ── Motion ── */
+  --ease-out:    cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+
+  /* ── Layout ── */
+  --header-h: 68px;
+  --sidebar-w: 296px;
+  --content-max: 1480px;
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

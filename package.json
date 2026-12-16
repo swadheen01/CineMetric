@@ -1,0 +1,16 @@
+{
+  "name": "cinemetric",
+  "version": "1.0.0",
+  "description": "Multi-source movie finder with a weighted TrueScore engine. Vanilla HTML/CSS/JS, no dependencies.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tests/run.mjs",
+    "assets": "node tools/fetch-assets.mjs",
+    "audit": "node tools/audit-sheet.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

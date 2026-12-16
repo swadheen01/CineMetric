@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · CineMetric</title>
+  <meta name="description" content="Sign in to CineMetric to sync your watchlist and scoring preferences.">
+  <meta name="theme-color" content="#0d0c0f">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script type="module" src="../js/auth/pages/login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to sign-in form</a>
+
+  <div class="auth">
+    <aside class="auth__stage" aria-hidden="true">
+      <div class="auth__mosaic" data-mosaic></div>
+      <div class="auth__quote">
+        <p class="eyebrow">TrueScore engine</p>
+        <p class="auth__tagline">Three critics.<br>One score.<br><em>Every film.</em></p>
+        <ul class="auth__points">
+          <li><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg>IMDb · Rotten Tomatoes · Metacritic</li>
+          <li><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg>Your watchlist, everywhere</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="auth__panel" id="main" tabindex="-1">
+      <header class="auth__top">
+        <a class="brand" href="../index.html" aria-label="CineMetric home">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="12" pathLength="100" class="brand__arc brand__arc--a"/>
+            <circle cx="16" cy="16" r="12" pathLength="100" class="brand__arc brand__arc--b"/>
+            <circle cx="16" cy="16" r="12" pathLength="100" class="brand__arc brand__arc--c"/>
+            <circle cx="16" cy="16" r="4.2" class="brand__dot"/>
+          </svg>
+          <span class="brand__name">Cine<em>Metric</em></span>
+        </a>
+        <a class="btn btn--ghost btn--sm" href="../index.html">
+          <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow-left"/></svg>Browse films
+        </a>
+      </header>
+
+      <div class="auth__card" data-card>
+        <div class="auth__head">
+          <p class="eyebrow">Welcome back</p>
+          <h1 class="auth__title">Sign in to CineMetric</h1>
+          <p class="auth__lead">Pick up where you left off, with your watchlist and scoring preferences.</p>
+        </div>
+
+        <div class="social">
+          <button class="btn btn--ghost" type="button" data-oauth="Google"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-google"/></svg>Google</button>
+          <button class="btn btn--ghost" type="button" data-oauth="GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-github"/></svg>GitHub</button>
+        </div>
+        <div class="divider"><span>or with email</span></div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="form-alert" data-form-alert role="alert" tabindex="-1" hidden></div>
+          <div class="form-summary" data-form-summary role="alert" tabindex="-1" hidden></div>
+
+          <div class="field">
+            <label class="field__label" for="email">Email</label>
+            <div class="input-icon">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-mail"/></svg>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="password">Password</label>
+              <a class="form-link field__hint" href="forgot-password.html">Forgot password?</a>
+            </div>
+            <div class="password" data-password>
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+              <button class="password__toggle" type="button" data-toggle-password aria-label="Show password" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-eye"/></svg>
+              </button>
+            </div>
+            <p class="field__caps" data-caps hidden>Caps Lock is on</p>
+          </div>
+
+          <div class="auth-form__row">
+            <label class="check"><input type="checkbox" name="remember"> Keep me signed in for 30 days</label>
+          </div>
+
+          <button class="btn btn--accent btn--lg btn--block" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth__switch">New to CineMetric? <a class="form-link" href="register.html">Create an account</a></p>
+      </div>
+
+      <footer class="auth__foot">
+        <p class="demo-note"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-info"/></svg><span><strong>Demo mode:</strong> accounts are stored in this browser until the backend is connected. Don't use a real password.</span></p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toasts" data-toasts aria-live="polite"></div>
+</body>
+</html>

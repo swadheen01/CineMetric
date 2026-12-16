@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineMetric · Tests</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <style>
+    main { max-width: 760px; margin: 0 auto; padding: var(--sp-12) var(--sp-6); display: grid; gap: var(--sp-6); }
+    h1 { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 600; }
+    .summary { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-md); }
+    .pill { padding: 4px 12px; border-radius: var(--r-pill); font-weight: 700; font-size: var(--fs-sm); }
+    .pass { background: rgb(95 191 110 / 0.15); color: var(--src-mc); }
+    .fail { background: rgb(255 122 107 / 0.15); color: var(--danger); }
+    ol { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+    li { display: grid; grid-template-columns: 24px 1fr; gap: var(--sp-2); padding: 10px 16px; background: var(--bg-elev-1); font-size: var(--fs-sm); }
+    li.ok span { color: var(--src-mc); } li.bad span { color: var(--danger); }
+    li code { grid-column: 2; color: var(--danger); font-size: var(--fs-xs); white-space: pre-wrap; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">CineMetric</p>
+    <h1>Test suite</h1>
+    <p class="summary" id="summary" aria-live="polite">Running…</p>
+    <ol id="results"></ol>
+    <p><a href="../">← Back to the app</a></p>
+  </main>
+  <script type="module">
+    import { run } from "./suite.js";
+    const results = await run();
+    const failed = results.filter((r) => !r.ok).length;
+    document.getElementById("summary").innerHTML =
+      `<span class="pill ${failed ? "fail" : "pass"}">${failed ? `${failed} failed` : "All passing"}</span> ${results.length - failed} / ${results.length} tests passed`;
+    document.getElementById("results").innerHTML = results.map((r) =>
+      `<li class="${r.ok ? "ok" : "bad"}"><span>${r.ok ? "✓" : "✗"}</span>${r.name}${r.ok ? "" : `<code>${r.error}</code>`}</li>`).join("");
+  </script>
+</body>
+</html>

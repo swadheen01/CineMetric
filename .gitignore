@@ -1,0 +1,10 @@
+# Private API keys: stay on this machine, never pushed (see js/config.js)
+js/config.local.js
+
+# Dependencies and OS / editor clutter
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
